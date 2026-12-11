@@ -93,3 +93,42 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+
+function lowerPunctuation(root = document.body) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let node;
+
+    while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (
+            parent &&
+            !parent.classList.contains("lower-punct") &&
+            !["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "CODE", "PRE"].includes(parent.tagName) &&
+            /[!?:]/.test(node.nodeValue)
+        ) {
+            nodes.push(node);
+        }
+    }
+
+    nodes.forEach((textNode) => {
+        const fragment = document.createDocumentFragment();
+        const parts = textNode.nodeValue.split(/([!?:])/);
+
+        parts.forEach((part) => {
+            if (part === "!" || part === "?" || part === ":") {
+                const span = document.createElement("span");
+                span.className = "lower-punct";
+                span.textContent = part;
+                fragment.appendChild(span);
+            } else if (part) {
+                fragment.appendChild(document.createTextNode(part));
+            }
+        });
+
+        textNode.replaceWith(fragment);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => lowerPunctuation());

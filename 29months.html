@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>29 months · merry christmas</title>
+    <link rel="icon" href="images/heart.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Preserve original burgundy/red background & styles.css typography (only fall back if styles.css is absent) */
+        body {
+            overflow-x: hidden;
+            background-color: var(--bg, #4a0a12);
+            color: var(--cream, #fbf3e4);
+        }
+
+        #xSnow {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---------- garland + wreath ---------- */
+        .x-top {
+            position: relative;
+            text-align: center;
+            padding-top: env(safe-area-inset-top, 0px);
+            z-index: 1;
+        }
+
+        #xGarland {
+            display: block;
+            width: 100%;
+            height: clamp(105px, 16vw, 175px);
+            overflow: visible;
+        }
+
+        .x-wreath {
+            position: relative;
+            width: clamp(190px, 46vw, 290px);
+            margin: calc(clamp(105px, 16vw, 175px) * -0.46) auto 0;
+        }
+
+        #xWreath {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+            filter: drop-shadow(0 12px 22px rgba(15, 2, 5, 0.55));
+        }
+
+        .x-num {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 46%;
+            transform: translateY(-50%);
+            font-family: var(--display);
+            font-size: clamp(3.1rem, 13vw, 5.2rem);
+            color: var(--cream);
+            text-shadow:
+                0 2px 0 rgba(56, 24, 20, 0.65),
+                0 6px 18px rgba(25, 4, 8, 0.7);
+            pointer-events: none;
+        }
+
+        .x-top h1 {
+            margin: 0.25rem 0.6rem 0;
+            font-size: clamp(2.2rem, 8vw, 4rem);
+            color: var(--cream);
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Lift the exclamation mark slightly higher */
+        .x-bang {
+            display: inline-block;
+            transform: translateY(-0.14em);
+            margin-left: 0.03em;
+        }
+
+        .x-tag {
+            margin: 0.2rem 1rem 0;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            color: var(--blush);
+        }
+
+        .lt-glow {
+            animation: xtw 3.2s ease-in-out infinite;
+        }
+
+        @keyframes xtw {
+
+            0%,
+            100% {
+                opacity: 0.95;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.42;
+                transform: scale(0.92);
+            }
+        }
+
+        /* ---------- game ---------- */
+        .x-main {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 1rem 1rem 3.5rem;
+            text-align: center;
+        }
+
+        .x-intro {
+            font-size: clamp(1.2rem, 4.2vw, 1.5rem);
+            line-height: 1.5;
+            color: var(--blush);
+            margin: 0.8rem auto 1.2rem;
+            max-width: 34rem;
+        }
+
+        .x-hud {
+            top: calc(10px + env(safe-area-inset-top, 0px));
+            z-index: 15;
+            max-width: 410px;
+            margin: 0 auto;
+            padding: 0.65rem 1.15rem 0.75rem;
+            border-radius: 20px;
+            background: rgba(59, 7, 12, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(244, 196, 201, 0.32);
+            box-shadow: 0 10px 26px rgba(12, 2, 4, 0.45);
+        }
+
+        .x-hud b {
+            color: var(--gold);
+            font-weight: 400;
+            font-size: 1.5em;
+        }
+
+        .x-hud small {
+            display: block;
+            font-size: 1rem;
+            color: var(--blush);
+            margin-top: 0.25rem;
+        }
+
+        .x-bar {
+            height: 9px;
+            margin-top: 0.45rem;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+
+        .x-bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #e8d3a8, #ffd166);
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ---------- tree & chibby topper aura ---------- */
+        .x-tree {
+            position: relative;
+            width: min(95vw, 490px);
+            margin: 1.2rem auto 0;
+            aspect-ratio: 460 / 560;
+        }
+
+        .x-tree>svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .x-orn {
+            position: absolute;
+            left: var(--x);
+            top: var(--y);
+            z-index: 5;
+            width: 9.8%;
+            min-width: 34px;
+            aspect-ratio: 44 / 56;
+            margin: -5.5% 0 0 -4.9%;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            transform-origin: 50% 0;
+            animation: xsway 3.6s ease-in-out infinite;
+            animation-delay: var(--d);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .x-orn::before {
+            content: "";
+            position: absolute;
+            inset: -10px;
+        }
+
+        .x-orn svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 3px 4px rgba(15, 4, 6, 0.48));
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .x-orn:hover svg,
+        .x-orn:focus-visible svg {
+            transform: scale(1.24);
+        }
+
+        .x-orn:focus-visible {
+            outline: none;
+        }
+
+        .x-orn.pop {
+            animation: xpop 0.55s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes xsway {
+
+            0%,
+            100% {
+                transform: rotate(-3.5deg);
+            }
+
+            50% {
+                transform: rotate(3.5deg);
+            }
+        }
+
+        @keyframes xpop {
+            35% {
+                transform: scale(1.55) rotate(10deg);
+            }
+
+            100% {
+                transform: scale(0) rotate(-35deg);
+                opacity: 0;
+            }
+        }
+
+        .chibby-aura {
+            transform-origin: 230px 52px;
+            animation: auraPulse 3.6s ease-in-out infinite;
+        }
+
+        .chibby-float {
+            animation: chibbyBob 4.2s ease-in-out infinite;
+        }
+
+        @keyframes auraPulse {
+
+            0%,
+            100% {
+                opacity: 0.72;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes chibbyBob {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-2.5px);
+            }
+        }
+
+        /* ---------- shelf ---------- */
+        .x-shelf-t {
+            margin: 1.6rem 0 0.65rem;
+            font-size: 1.35rem;
+            color: var(--blush);
+        }
+
+        .x-shelf {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            justify-content: center;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .x-slot {
+            width: 44px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            border: 1.5px dashed rgba(244, 196, 201, 0.35);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0;
+            color: inherit;
+            font: inherit;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .x-slot.got {
+            border-style: solid;
+            border-color: rgba(244, 196, 201, 0.6);
+            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            animation: xin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .x-slot.got:hover {
+            transform: translateY(-2px) scale(1.06);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .x-slot svg {
+            width: 30px;
+            height: 38px;
+            overflow: visible;
+        }
+
+        @keyframes xin {
+            from {
+                transform: scale(0.35);
+                opacity: 0;
+            }
+        }
+
+        /* ---------- message popup ---------- */
+        .x-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            place-items: center;
+            padding: 1rem;
+            background: rgba(24, 4, 8, 0.76);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .x-modal.open {
+            display: grid;
+        }
+
+        .x-mcard {
+            width: min(92vw, 420px);
+            max-height: 86dvh;
+            overflow: auto;
+            padding: 1.8rem 1.5rem 1.5rem;
+            text-align: center;
+            background: #fbf4e6;
+            color: #4a1c1a;
+            border-radius: 16px;
+            border: 2px solid #c9a66b;
+            box-shadow:
+                0 0 0 6px #fbf4e6,
+                0 0 0 8px #9e2a2b,
+                0 24px 55px rgba(0, 0, 0, 0.65);
+            animation: xin 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .x-micon svg {
+            width: 72px;
+            height: 88px;
+            filter: drop-shadow(0 5px 8px rgba(56, 24, 20, 0.25));
+        }
+
+        .x-mcard h3 {
+            margin: 0.45rem 0 0.4rem;
+            font-size: 2rem;
+            color: #8f1d21;
+            font-family: var(--display);
+            font-weight: 600;
+        }
+
+        .x-mcard p {
+            margin: 0 0 1.25rem;
+            font-size: 1.42rem;
+            line-height: 1.45;
+            color: #4a1c1a;
+        }
+
+        .x-btn {
+            min-height: 44px;
+            padding: 0.5rem 1.75rem;
+            border: 1.5px solid #6e1418;
+            border-radius: 999px;
+            background: #9e2a2b;
+            color: #fbf4e6;
+            font-family: var(--display);
+            font-size: 1.15rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(110, 20, 24, 0.3);
+            transition: transform 0.15s, background 0.15s;
+            touch-action: manipulation;
+        }
+
+        .x-btn:hover {
+            background: #821d1e;
+            transform: translateY(-1px);
+        }
+
+        /* ---------- custom confirmation modal (replaces native confirm()) ---------- */
+        .x-confirm-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .x-btn-ghost {
+            background: transparent;
+            color: #6e1418;
+            border-color: #b58c5a;
+            box-shadow: none;
+        }
+
+        .x-btn-ghost:hover {
+            background: rgba(181, 140, 90, 0.14);
+        }
+
+        /* ---------- santa's letter ---------- */
+        .x-letter-sec {
+            margin-top: 2.8rem;
+            scroll-margin-top: 1.2rem;
+        }
+
+        .x-letter-sec:not([hidden]) {
+            animation: xup 1s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        @keyframes xup {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+        }
+
+        .x-special {
+            display: inline-block;
+            margin-bottom: 1.1rem;
+            padding: 0.35rem 1.3rem;
+            border: 1.5px dashed var(--gold);
+            color: var(--gold);
+            border-radius: 8px;
+            transform: rotate(-1.5deg);
+            font-family: var(--display);
+            font-size: 1.2rem;
+            letter-spacing: 0.03em;
+        }
+
+        .x-card {
+            position: relative;
+            text-align: left;
+            padding: 2.7rem 1.8rem 2.5rem;
+            background: #fbf4e6 repeating-linear-gradient(transparent 0 33px, rgba(158, 42, 43, 0.1) 33px 34px);
+            color: #3f1817;
+            border-radius: 10px;
+            border: 2px solid #c9a66b;
+            box-shadow:
+                0 0 0 7px #fbf4e6,
+                0 0 0 9px #9e2a2b,
+                0 24px 48px rgba(0, 0, 0, 0.52);
+            font-size: clamp(1.25rem, 4.1vw, 1.52rem);
+            line-height: 34px;
+            cursor: pointer;
+        }
+
+        .x-lh {
+            text-align: center;
+            margin-bottom: 1.1rem;
+            line-height: 1.25;
+        }
+
+        .x-lh span {
+            display: block;
+            font-size: 2.15rem;
+            color: #8f1d21;
+            font-family: var(--display);
+            font-weight: 600;
+        }
+
+        .x-lh small {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: #7c5c46;
+        }
+
+        .x-wax {
+            position: absolute;
+            top: -28px;
+            right: 22px;
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            filter: drop-shadow(0 5px 10px rgba(30, 5, 8, 0.45));
+        }
+
+        .x-ch {
+            display: inline-block;
+            clip-path: inset(-30% 100% -30% -10%);
+        }
+
+        .x-ch.on {
+            clip-path: inset(-30% -10% -30% -10%);
+            transition: clip-path 0.14s linear;
+        }
+
+        .x-w {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .x-nice {
+            margin: 1.5rem 0 0 auto;
+            width: max-content;
+            padding: 0.45rem 1.05rem;
+            text-align: center;
+            line-height: 1.15;
+            font-family: var(--display);
+            color: #26593d;
+            border: 2.5px double #26593d;
+            border-radius: 8px;
+            transform: rotate(-5deg);
+            font-size: 1.1rem;
+        }
+
+        .x-note {
+            margin-top: 0.9rem;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--blush);
+        }
+
+        .x-foot {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 0 1rem 2.2rem;
+        }
+
+        .x-foot button {
+            background: none;
+            border: 0;
+            color: var(--blush);
+            font: inherit;
+            font-size: 1.05rem;
+            text-decoration: underline;
+            cursor: pointer;
+            opacity: 0.75;
+        }
+
+        .x-foot button:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 520px) {
+            .x-card {
+                padding: 2.3rem 1.1rem 1.9rem;
+                line-height: 32px;
+            }
+
+            .x-wax {
+                right: 12px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .x-slot {
+                width: 38px;
+                height: 48px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .lt-glow,
+            .x-orn,
+            .chibby-aura,
+            .chibby-float {
+                animation: none !important;
+            }
+
+            #xSnow {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="nav-toggle" aria-label="Open the menu" aria-controls="site-nav" aria-expanded="false"></button>
+    <canvas id="xSnow"></canvas>
+
+    <!-- Shared SVG filters, watercolor textures, and painterly gradients -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" data-nofix>
+        <defs id="xDefs">
+            <!-- Subtle watercolor / paper edge organic displacement -->
+            <filter id="wc-soft" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="14" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R"
+                    yChannelSelector="G" />
+            </filter>
+            <!-- Warm fairy light / Chibby star halo glow -->
+            <filter id="warm-halo" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+            <radialGradient id="chibbyAuraGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff9db" stop-opacity="0.95" />
+                <stop offset="32%" stop-color="#ffe08a" stop-opacity="0.58" />
+                <stop offset="68%" stop-color="#f4b961" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#f4b961" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="fairyBulb" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fffef5" />
+                <stop offset="45%" stop-color="#ffe599" />
+                <stop offset="100%" stop-color="#e09f3e" />
+            </radialGradient>
+            <linearGradient id="velvetRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#b82935" />
+                <stop offset="55%" stop-color="#8b1822" />
+                <stop offset="100%" stop-color="#5c0d14" />
+            </linearGradient>
+            <linearGradient id="velvetRibbonLight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#cf3844" />
+                <stop offset="100%" stop-color="#871720" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="page">
+        <header class="x-top">
+            <svg id="xGarland" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMin slice" aria-hidden="true"
+                data-nofix></svg>
+            <div class="x-wreath">
+                <svg id="xWreath" viewBox="0 0 320 350" aria-hidden="true" data-nofix></svg>
+                <div class="x-num">29</div>
+            </div>
+            <h1>merry christmas, chibby</h1>
+            <p class="x-tag">29 months of gribby · christmas edition</p>
+        </header>
+
+        <main class="x-main">
+            <p class="x-intro">psst... santa hid 12 sweet messages inside the ornaments on this tree. find all 12 to
+                unlock a special letter from the north pole. careful, some ornaments are just gotchas!</p>
+
+            <div class="x-hud" aria-live="polite">
+                sweet messages found: <b id="xFound">0</b> / 12
+                <div class="x-bar"><i id="xBar"></i></div>
+                <small>ornaments left on the tree: <span id="xLeft">0</span></small>
+            </div>
+
+            <div class="x-tree" id="xTree"></div>
+
+            <p class="x-shelf-t">my sweet ornaments</p>
+            <div class="x-shelf" id="xShelf"></div>
+
+            <section class="x-letter-sec" id="xLetterSec" hidden>
+                <div class="x-special">★ special delivery from the north pole ★</div>
+                <article class="x-card" id="xCard">
+                    <!-- Hand-drawn wax seal SVG crest -->
+                    <div class="x-wax" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" width="58" height="58">
+                            <path
+                                d="M32 4 C40 3,48 7,54 13 C60 19,61 28,59 36 C57 45,52 54,43 58 C34 62,23 60,15 54 C7 48,4 39,5 29 C6 19,12 10,21 6 C25 4,28 4,32 4 Z"
+                                fill="#9c222a" stroke="#5e1016" stroke-width="2" />
+                            <circle cx="32" cy="32" r="21" fill="none" stroke="#c94b54" stroke-width="1.5"
+                                opacity="0.7" />
+                            <circle cx="32" cy="32" r="19.5" fill="none" stroke="#5e1016" stroke-width="1.2" />
+                            <!-- Hand-drawn North Pole Pine & Star Emblem -->
+                            <path
+                                d="M32 14 L34.2 19.5 L40 20 L35.5 23.8 L36.8 29.5 L32 26.4 L27.2 29.5 L28.5 23.8 L24 20 L29.8 19.5 Z"
+                                fill="#f3d59b" />
+                            <path d="M22 44 Q32 38 42 44" fill="none" stroke="#f3d59b" stroke-width="1.8"
+                                stroke-linecap="round" />
+                            <circle cx="24" cy="35" r="1.5" fill="#f3d59b" />
+                            <circle cx="40" cy="35" r="1.5" fill="#f3d59b" />
+                        </svg>
+                    </div>
+                    <div class="x-lh"><span>santa claus</span><small>north pole post office · workshop road</small>
+                    </div>
+                    <div id="xLetterText"></div>
+                    <div class="x-nice">nice list<br>approved ✓</div>
+                </article>
+                <p class="x-note" id="xSkip">tap the letter to finish writing it</p>
+            </section>
+        </main>
+
+        <footer class="x-foot"><button id="xReset" type="button">play again</button></footer>
+    </div>
+
+    <!-- Ornament Message Modal -->
+    <div class="x-modal" id="xModal" role="dialog" aria-modal="true" aria-labelledby="xMTitle">
+        <div class="x-mcard">
+            <div class="x-micon" id="xMIcon"></div>
+            <h3 id="xMTitle"></h3>
+            <p id="xMText"></p>
+            <button class="x-btn" id="xMClose" type="button">close</button>
+        </div>
+    </div>
+
+    <!-- Custom Reset Confirmation Modal (no native confirm()) -->
+    <div class="x-modal" id="xConfirmModal" role="dialog" aria-modal="true" aria-labelledby="xCTitle">
+        <div class="x-mcard">
+            <h3 id="xCTitle">start over?</h3>
+            <p>would you like to hang all the ornaments back on the tree and play again?</p>
+            <div class="x-confirm-actions">
+                <button class="x-btn x-btn-ghost" id="xCCancel" type="button">keep playing</button>
+                <button class="x-btn" id="xCOk" type="button">yes, reset tree</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ============ EDIT YOUR WORDS HERE ============ */
+        const SWEET = [   // exactly 12: the real messages
+            "you're my favorite person to come home to.",
+            "i fall for you a little more every single month.",
+            "29 months in and you still give me butterflies.",
+            "nobody makes me laugh the way you do.",
+            "every goodbye is worth it because of every hello.",
+            "you make ordinary days feel like christmas morning.",
+            "i'd pick you out of every crowd, every time.",
+            "thank you for being my safe place.",
+            "all my favorite memories have you in them.",
+            "you're the best gift i never knew i needed.",
+            "i love the way you look at me.",
+            "i can't wait for every christmas with you."
+        ];
+        const GOTCHA = [  // tricky ornaments without raw AI emojis
+            "gotcha! this one is just a hollow glass bauble. keep looking!",
+            "nope! a sneaky little reindeer nibbled the note out of this one.",
+            "gotcha! just a tiny piece of charcoal. (don't worry, you're still on the nice list.)",
+            "plot twist: this ornament is completely empty inside.",
+            "wrong one! but you look awfully cute searching the branches.",
+            "gotcha! santa says check a little higher—or lower.",
+            "what do you call a snowman with a six pack? an abdominal snowman. (that's the whole note, sorry.)",
+            "oops, just a pinch of gold dust in this one. keep going!",
+            "gotcha! miffy hid the sweet messages a little better than that.",
+            "not this one... though you're definitely getting warmer."
+        ];
+        const LETTER = `dear chibby,
+
+ho ho hello! it's me, santa. i have been checking my list (twice, like always) and your name keeps showing up with a gold star.
+
+a very special someone wrote to me this year. her name is grishi, and she had so much to say about you. she says you're her best friend, her safe place, and her favorite part of every single day. she says that even when you're miles apart, you make her feel like it's christmas morning.
+
+she also told me that 29 months in, her biggest wish isn't toys or presents. it's more hellos than goodbyes, and a lifetime of christmases side by side.
+
+my elves looked into it, and i have some official news: you are, without a doubt, on the nicest of the nice list.
+
+thank you for loving her the way you do. keep taking care of each other.
+
+merry christmas, chibby!
+with love from the north pole,
+santa claus
+(and grishi, who loves you more than all the cookies in the world)`;
+        const SPEED = 20;   // ms per letter while the letter writes itself
+        /* ============================================== */
+
+        const $ = id => document.getElementById(id);
+        const rng = s => () => {
+            s |= 0;
+            s = s + 0x6D2B79F5 | 0;
+            let t = Math.imul(s ^ s >>> 15, 1 | s);
+            t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+
+        /* ---- 1. Painterly Storybook Garland across the top ---- */
+        (function () {
+            const r = rng(17), W = 1600, SW = 400, Y0 = 24, SAG = 66;
+            const yAt = x => Y0 + SAG * Math.sin(Math.PI * ((x % SW) / SW));
+            const sl = x => SAG * Math.PI / SW * Math.cos(Math.PI * ((x % SW) / SW));
+
+            let s = '<g filter="url(#wc-soft)">';
+            // Soft deep pine shadow bough
+            let vine = `M0,${Y0 + 4}`;
+            for (let x = 0; x <= W; x += 12) vine += ` L${x},${(yAt(x) + 4).toFixed(1)}`;
+            s += `<path d="${vine}" fill="none" stroke="#102b1c" stroke-width="26" stroke-linecap="round" opacity="0.85"/>`;
+
+            // Layered organic evergreen leaf sprigs along the swag
+            const leafTones = ['#1b4332', '#265941', '#346e50', '#163828', '#417d5c'];
+            for (let x = 4; x <= W; x += 11) {
+                const y = yAt(x);
+                const ang = Math.atan(sl(x));
+                for (let k = 0; k < 3; k++) {
+                    const side = (k % 2 === 0 ? 1 : -1) * (0.45 + r() * 0.65);
+                    const dir = ang + side + (r() < 0.35 ? Math.PI : 0);
+                    const len = 18 + r() * 14;
+                    const wid = 5.5 + r() * 3;
+                    const tx = x + Math.cos(dir) * len;
+                    const ty = y + Math.sin(dir) * len;
+                    const cx1 = x + Math.cos(dir - 0.35) * (len * 0.55);
+                    const cy1 = y + Math.sin(dir - 0.35) * (len * 0.55);
+                    const cx2 = x + Math.cos(dir + 0.35) * (len * 0.55);
+                    const cy2 = y + Math.sin(dir + 0.35) * (len * 0.55);
+                    const col = leafTones[(r() * leafTones.length) | 0];
+                    s += `<path d="M${x.toFixed(1)},${y.toFixed(1)} Q${cx1.toFixed(1)},${cy1.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q${cx2.toFixed(1)},${cy2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}Z" fill="${col}" stroke="#0d2317" stroke-width="0.9"/>`;
+                }
+            }
+
+            // Delicate hand-drawn holly berry clusters & golden cedar tips
+            for (let x = 48; x < W; x += 88) {
+                const y = yAt(x) + (r() - 0.5) * 8;
+                // Cedar sprigs
+                s += `<path d="M${x},${y} Q${x + 12},${y + 14} ${x + 22},${y + 10}" fill="none" stroke="#6c8c58" stroke-width="2" stroke-linecap="round"/>`;
+                // Trio of painterly berries with highlight dots
+                const pts = [[0, 0], [7, 4], [2, 8]];
+                pts.forEach(([dx, dy]) => {
+                    s += `<circle cx="${(x + dx).toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="4.6" fill="#9e2a2b" stroke="#4a0e12" stroke-width="0.9"/>`;
+                    s += `<circle cx="${(x + dx - 1.4).toFixed(1)}" cy="${(y + dy - 1.4).toFixed(1)}" r="1.2" fill="#f7c5c7" opacity="0.8"/>`;
+                });
+            }
+            s += '</g>';
+
+            // Draped warm fairy light wire
+            let wire = `M0,${Y0 + 18}`;
+            for (let x = 0; x <= W; x += 12) wire += ` L${x},${(yAt(x) + 18 + Math.sin(x * 0.04) * 4).toFixed(1)}`;
+            s += `<path d="${wire}" fill="none" stroke="#3b2618" stroke-width="1.4" opacity="0.75"/>`;
+
+            // Soft glowing fairy bulbs
+            for (let x = 26, i = 0; x < W; x += 46, i++) {
+                const bx = x;
+                const by = yAt(x) + 23 + Math.sin(x * 0.04) * 4;
+                const delay = ((i * 0.41) % 3.2).toFixed(2);
+                s += `<g class="lt-glow" style="transform-origin:${bx}px ${by.toFixed(1)}px;animation-delay:${delay}s">
+                    <circle cx="${bx}" cy="${by.toFixed(1)}" r="11" fill="url(#fairyBulb)" opacity="0.32"/>
+                    <ellipse cx="${bx}" cy="${by.toFixed(1)}" rx="3.8" ry="5.2" fill="url(#fairyBulb)" stroke="#7a4b16" stroke-width="0.8"/>
+                </g>`;
+            }
+
+            // Hand-tied velvet bows at each swag peak
+            for (let x = 0; x <= W; x += SW) {
+                s += `<g transform="translate(${x} ${Y0 + 6})">
+                    <path d="M-3,4 C-14,16 -24,34 -28,46 L-17,42 L-11,50 C-7,36 -3,18 0,6Z" fill="url(#velvetRibbon)" stroke="#42090e" stroke-width="1.3"/>
+                    <path d="M3,4 C14,16 24,34 28,46 L17,42 L11,50 C7,36 3,18 0,6Z" fill="url(#velvetRibbon)" stroke="#42090e" stroke-width="1.3"/>
+                    <path d="M0,0 C-16,-16 -36,-6 -30,10 C-25,21 -8,14 0,3Z" fill="url(#velvetRibbonLight)" stroke="#42090e" stroke-width="1.3"/>
+                    <path d="M0,0 C16,-16 36,-6 30,10 C25,21 8,14 0,3Z" fill="url(#velvetRibbonLight)" stroke="#42090e" stroke-width="1.3"/>
+                    <ellipse cx="0" cy="2" rx="6.5" ry="5.5" fill="#9e2a2b" stroke="#42090e" stroke-width="1.3"/>
+                </g>`;
+            }
+
+            $('xGarland').innerHTML = s;
+        })();
+
+        /* ---- 2. Painterly Storybook Wreath with "29" ---- */
+        (function () {
+            const r = rng(23), cx = 160, cy = 158, R = 98;
+            let s = '';
+
+            // Soft velvet hanging ribbon behind wreath
+            s += `<path d="M150,-60 L153,58 L167,58 L170,-60 Z" fill="url(#velvetRibbon)" stroke="#42090e" stroke-width="1.4"/>`;
+
+            // Dark cozy inner shadow ring so "29" pops cleanly
+            s += `<circle cx="${cx}" cy="${cy}" r="74" fill="rgba(32, 6, 10, 0.55)"/>`;
+
+            s += '<g filter="url(#wc-soft)">';
+            // Soft base botanical ring
+            s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#143323" stroke-width="44" opacity="0.92"/>`;
+
+            // Layered eucalyptus, fir, and sage foliage strokes
+            const greens = ['#1b4332', '#265941', '#346e50', '#488263', '#153626', '#618c6e'];
+            for (let a = 0; a < 360; a += 4.5) {
+                const th = a * Math.PI / 180;
+                for (let j = 0; j < 3; j++) {
+                    const rr = R + (r() - 0.5) * 34;
+                    const x = cx + rr * Math.cos(th);
+                    const y = cy + rr * Math.sin(th);
+                    const tangent = th + Math.PI / 2 + (r() - 0.5) * 0.75;
+                    const len = 18 + r() * 14;
+                    const tx = x + Math.cos(tangent) * len;
+                    const ty = y + Math.sin(tangent) * len;
+                    const c1x = x + Math.cos(tangent - 0.4) * (len * 0.55);
+                    const c1y = y + Math.sin(tangent - 0.4) * (len * 0.55);
+                    const c2x = x + Math.cos(tangent + 0.4) * (len * 0.55);
+                    const c2y = y + Math.sin(tangent + 0.4) * (len * 0.55);
+                    const col = greens[(r() * greens.length) | 0];
+                    s += `<path d="M${x.toFixed(1)},${y.toFixed(1)} Q${c1x.toFixed(1)},${c1y.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q${c2x.toFixed(1)},${c2y.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}Z" fill="${col}" stroke="#0d2217" stroke-width="0.95"/>`;
+                }
+            }
+
+            // Delicate holly leaves & berry clusters around the wreath
+            for (let i = 0; i < 8; i++) {
+                const th = (i * 45 + 18) * Math.PI / 180;
+                const x = cx + (R + 4) * Math.cos(th);
+                const y = cy + (R + 4) * Math.sin(th);
+                const deg = th * 180 / Math.PI + 90;
+                s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(0)})">
+                    <path d="M0,0 C-10,-8 -12,-20 0,-28 C12,-20 10,-8 0,0Z" fill="#2d6a4f" stroke="#0d2217" stroke-width="1.1"/>
+                    <path d="M0,-2 L0,-25" stroke="#529471" stroke-width="1"/>
+                </g>`;
+                if (i % 2 === 0) {
+                    const bx = cx + (R - 4) * Math.cos(th + 0.14);
+                    const by = cy + (R - 4) * Math.sin(th + 0.14);
+                    [[0, 0], [6, 3], [2, -6]].forEach(([dx, dy]) => {
+                        s += `<circle cx="${(bx + dx).toFixed(1)}" cy="${(by + dy).toFixed(1)}" r="4.8" fill="#9e2a2b" stroke="#42090e" stroke-width="1"/>`;
+                        s += `<circle cx="${(bx + dx - 1.4).toFixed(1)}" cy="${(by + dy - 1.4).toFixed(1)}" r="1.3" fill="#f9d5d7"/>`;
+                    });
+                }
+            }
+            s += '</g>';
+
+            // Subtle golden twine & warm fairy pearls woven into the wreath
+            s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#d8b47c" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.65"/>`;
+            for (let i = 0; i < 12; i++) {
+                const th = (i * 30 + 8) * Math.PI / 180;
+                const lx = cx + (R + (i % 2 === 0 ? 12 : -12)) * Math.cos(th);
+                const ly = cy + (R + (i % 2 === 0 ? 12 : -12)) * Math.sin(th);
+                s += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="7" fill="url(#fairyBulb)" opacity="0.35"/>`;
+                s += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.8" fill="#fff7d6" stroke="#8a5a19" stroke-width="0.7"/>`;
+            }
+
+            // Hand-drawn velvet bow at the bottom of the wreath
+            s += `<g transform="translate(${cx} ${cy + R + 4})">
+                <path d="M-5,6 C-24,28 -44,64 -52,86 L-32,78 L-22,94 C-14,68 -6,32 0,10Z" fill="url(#velvetRibbon)" stroke="#42090e" stroke-width="1.5"/>
+                <path d="M5,6 C24,28 44,64 52,86 L32,78 L22,94 C14,68 6,32 0,10Z" fill="url(#velvetRibbon)" stroke="#42090e" stroke-width="1.5"/>
+                <path d="M-2,2 C-28,-28 -68,-12 -58,18 C-50,38 -16,24 0,6Z" fill="url(#velvetRibbonLight)" stroke="#42090e" stroke-width="1.5"/>
+                <path d="M2,2 C28,-28 68,-12 58,18 C50,38 16,24 0,6Z" fill="url(#velvetRibbonLight)" stroke="#42090e" stroke-width="1.5"/>
+                <path d="M-10,4 C-26,-6 -44,-2 -46,10" fill="none" stroke="#42090e" stroke-width="1.2" opacity="0.65"/>
+                <path d="M10,4 C26,-6 44,-2 46,10" fill="none" stroke="#42090e" stroke-width="1.2" opacity="0.65"/>
+                <ellipse cx="0" cy="4" rx="12" ry="10" fill="#9e2a2b" stroke="#42090e" stroke-width="1.5"/>
+            </g>`;
+
+            $('xWreath').innerHTML = s;
+        })();
+
+        /* ---- 3. Hand-Drawn Ornaments + Miffy Ornaments ---- */
+        const BAUBLE_PALETTES = [
+            { base: '#b5333a', light: '#e26d72', dark: '#6b141a', accent: '#f6dfa4', pat: 'stars' },
+            { base: '#d99b38', light: '#f6d58e', dark: '#8c5a12', accent: '#fbf4e6', pat: 'stripe' },
+            { base: '#f3e6d3', light: '#fffdf9', dark: '#c7b093', accent: '#9e2a2b', pat: 'berry' },
+            { base: '#3d6b52', light: '#689c7f', dark: '#1c3b2a', accent: '#f6dfa4', pat: 'dots' },
+            { base: '#c95b6b', light: '#f095a2', dark: '#7a2533', accent: '#fff7e6', pat: 'lace' }
+        ];
+
+        // Generate painterly radial gradients for baubles
+        $('xDefs').innerHTML += BAUBLE_PALETTES.map((p, i) => `
+            <radialGradient id="og${i}" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="${p.light}"/>
+                <stop offset="55%" stop-color="${p.base}"/>
+                <stop offset="100%" stop-color="${p.dark}"/>
+            </radialGradient>
+        `).join('');
+
+        // Renders either a Miffy ornament or a hand-painted vintage ornament
+        function ornSVG(o) {
+            if (o.isMiffy) {
+                // Hand-drawn Miffy bunny ornament (classic minimalist dot eyes & 'x' mouth, cozy winter details)
+                const variant = o.miffyStyle % 3;
+                let outfit = '';
+                if (variant === 0) {
+                    // Cozy red & gold winter scarf around neck
+                    outfit = `
+                        <path d="M12,43 Q22,47 32,43 Q33,47 30,49 Q22,51 14,49 Q11,47 12,43 Z" fill="#9e2a2b" stroke="#381814" stroke-width="1.4" stroke-linejoin="round"/>
+                        <path d="M25,46 L28,53 L32,52 L29,45 Z" fill="#b83234" stroke="#381814" stroke-width="1.3" stroke-linejoin="round"/>
+                        <line x1="26.5" y1="49" x2="30.5" y2="48.5" stroke="#f6dfa4" stroke-width="1.2"/>
+                    `;
+                } else if (variant === 1) {
+                    // Little golden bell collar & blush
+                    outfit = `
+                        <path d="M13,44 Q22,47 31,44" fill="none" stroke="#9e2a2b" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="22" cy="46.5" r="2.7" fill="#f0c766" stroke="#381814" stroke-width="1.2"/>
+                    `;
+                } else {
+                    // Tiny festive Santa cap perched on one ear
+                    outfit = `
+                        <path d="M11,17 C8,10 14,5 21,9 L19,17 Z" fill="#9e2a2b" stroke="#381814" stroke-width="1.3" stroke-linejoin="round"/>
+                        <ellipse cx="15" cy="17" rx="5.5" ry="2.2" fill="#fbf4e6" stroke="#381814" stroke-width="1.2"/>
+                        <circle cx="10" cy="10" r="2.4" fill="#fbf4e6" stroke="#381814" stroke-width="1.2"/>
+                    `;
+                }
+
+                return `<svg viewBox="0 0 44 56" aria-hidden="true" data-nofix>
+                    <!-- Gold hanging string & tiny loop -->
+                    <path d="M22,0 L22,8" stroke="#d8b47c" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="22" cy="9.5" r="2.2" fill="none" stroke="#b88940" stroke-width="1.4"/>
+                    <!-- Miffy long bunny ears -->
+                    <path d="M13,27 C11,14 13,8 16.5,8 C20,8 20.5,15 19.5,25" fill="#fffdf8" stroke="#381814" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M24.5,25 C23.5,15 24,8 27.5,8 C31,8 33,14 31,27" fill="#fffdf8" stroke="#381814" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- Miffy soft rounded head -->
+                    <ellipse cx="22" cy="34.5" rx="14.5" ry="11.5" fill="#fffdf8" stroke="#381814" stroke-width="1.6"/>
+                    <!-- Soft rosy cheeks -->
+                    <ellipse cx="13.5" cy="36.5" rx="2.4" ry="1.4" fill="#f3a6b0" opacity="0.65"/>
+                    <ellipse cx="30.5" cy="36.5" rx="2.4" ry="1.4" fill="#f3a6b0" opacity="0.65"/>
+                    <!-- Iconic Miffy dot eyes -->
+                    <ellipse cx="16.2" cy="33.5" rx="1.5" ry="1.9" fill="#2c1613"/>
+                    <ellipse cx="27.8" cy="33.5" rx="1.5" ry="1.9" fill="#2c1613"/>
+                    <!-- Iconic Miffy 'x' mouth -->
+                    <path d="M20.2,37.2 L23.8,39.8 M23.8,37.2 L20.2,39.8" stroke="#2c1613" stroke-width="1.5" stroke-linecap="round"/>
+                    ${outfit}
+                </svg>`;
+            }
+
+            // Hand-painted storybook glass ornament
+            const p = BAUBLE_PALETTES[o.c % BAUBLE_PALETTES.length];
+            const shapeType = o.s % 3;
+            let body = '';
+            let pattern = '';
+
+            if (shapeType === 0) {
+                // Classic round hand-blown bauble
+                body = `<circle cx="22" cy="32" r="16.5" fill="url(#og${o.c % BAUBLE_PALETTES.length})" stroke="#381814" stroke-width="1.5"/>`;
+                if (p.pat === 'stars') {
+                    pattern = `
+                        <path d="M16,28 L17.2,30.5 L20,31 L18,32.8 L18.5,35.5 L16,34.2 L13.5,35.5 L14,32.8 L12,31 L14.8,30.5 Z" fill="${p.accent}" opacity="0.9"/>
+                        <circle cx="28" cy="27" r="1.4" fill="${p.accent}"/>
+                        <circle cx="26" cy="37" r="1.6" fill="${p.accent}"/>
+                        <path d="M8,33 Q22,38 36,33" fill="none" stroke="${p.accent}" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.85"/>
+                    `;
+                } else if (p.pat === 'stripe') {
+                    pattern = `
+                        <path d="M6.5,29 Q22,35 37.5,29" fill="none" stroke="${p.accent}" stroke-width="2.2" opacity="0.9"/>
+                        <path d="M7.5,36 Q22,42 36.5,36" fill="none" stroke="#9e2a2b" stroke-width="1.8" opacity="0.85"/>
+                    `;
+                } else {
+                    pattern = `
+                        <circle cx="15" cy="29" r="1.7" fill="${p.accent}"/>
+                        <circle cx="22" cy="33" r="1.7" fill="${p.accent}"/>
+                        <circle cx="29" cy="29" r="1.7" fill="${p.accent}"/>
+                        <circle cx="18" cy="39" r="1.5" fill="${p.accent}"/>
+                        <circle cx="26" cy="39" r="1.5" fill="${p.accent}"/>
+                    `;
+                }
+            } else if (shapeType === 1) {
+                // Scalloped vintage finial / teardrop ornament
+                body = `<path d="M22,14 C31,18 37,25 36,33 C35,41 27,46 22,50 C17,46 9,41 8,33 C7,25 13,18 22,14 Z" fill="url(#og${o.c % BAUBLE_PALETTES.length})" stroke="#381814" stroke-width="1.5" stroke-linejoin="round"/>`;
+                pattern = `
+                    <path d="M9.5,29 Q22,35 34.5,29" fill="none" stroke="${p.accent}" stroke-width="1.6" opacity="0.9"/>
+                    <path d="M10.5,36 Q22,42 33.5,36" fill="none" stroke="${p.accent}" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity="0.9"/>
+                `;
+            } else {
+                // Hand-painted heart ornament
+                body = `<path d="M22,47 C8,36 5,23 12,18 C17,14.5 21,18 22,21 C23,18 27,14.5 32,18 C39,23 36,36 22,47 Z" fill="url(#og${o.c % BAUBLE_PALETTES.length})" stroke="#381814" stroke-width="1.5" stroke-linejoin="round"/>`;
+                pattern = `
+                    <path d="M22,25 C19.5,22.5 16,24 16,27 C16,30.5 22,34.5 22,34.5 C22,34.5 28,30.5 28,27 C28,24 24.5,22.5 22,25 Z" fill="${p.accent}" opacity="0.85"/>
+                `;
+            }
+
+            return `<svg viewBox="0 0 44 54" aria-hidden="true" data-nofix>
+                <!-- Delicate wire hook & scalloped brass cap -->
+                <path d="M22,0 L22,7" stroke="#d8b47c" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="22" cy="8.5" r="2.2" fill="none" stroke="#b88940" stroke-width="1.4"/>
+                <rect x="17.5" y="10.5" width="9" height="5" rx="1.5" fill="#d9a74a" stroke="#381814" stroke-width="1.3"/>
+                ${body}
+                ${pattern}
+                <!-- Painterly specular highlight -->
+                <ellipse cx="15" cy="25" rx="2.6" ry="5" fill="#fffdf8" opacity="0.42" transform="rotate(24 15 25)"/>
+            </svg>`;
+        }
+
+        /* ---- 4. Place Ornaments + Assign Miffy Ornaments ---- */
+        const TIERS = [
+            { a: 102, b: 222, h: 90 },
+            { a: 162, b: 336, h: 132 },
+            { a: 230, b: 462, h: 182 }
+        ];
+        const inTree = (x, y, m) => TIERS.some(t => y > t.a + 32 && y < t.b - 10 && Math.abs(x - 230) <= t.h * (y - t.a) / (t.b - t.a) - m);
+        const COUNT = SWEET.length + GOTCHA.length;
+
+        function place(n) {
+            const r = rng(29);
+            let d = 50, pts;
+            for (; ;) {
+                pts = [];
+                for (let i = 0; i < 9000 && pts.length < n; i++) {
+                    const x = 44 + r() * 372;
+                    const y = 128 + r() * 324;
+                    if (inTree(x, y, 24) && pts.every(p => Math.hypot(p[0] - x, p[1] - y) >= d)) {
+                        pts.push([x, y]);
+                    }
+                }
+                if (pts.length === n || d < 26) return pts;
+                d -= 2;
+            }
+        }
+
+        const rr = rng(2029);
+        const spots = place(COUNT);
+        const kinds = [];
+        SWEET.forEach(() => kinds.push('s'));
+        GOTCHA.forEach(() => kinds.push('g'));
+        for (let i = kinds.length - 1; i > 0; i--) {
+            const j = Math.floor(rr() * (i + 1));
+            [kinds[i], kinds[j]] = [kinds[j], kinds[i]];
+        }
+
+        // Choose 7 ornaments across the tree (both sweet and gotcha) to be adorable Miffy ornaments!
+        const miffySet = new Set([1, 4, 7, 10, 13, 16, 19]);
+        let si = 0, gi = 0, miffyCounter = 0;
+        const ORN = spots.map((p, i) => {
+            const isMiffy = miffySet.has(i);
+            return {
+                i,
+                x: p[0],
+                y: p[1],
+                kind: kinds[i],
+                msg: kinds[i] === 's' ? SWEET[si++] : GOTCHA[gi++],
+                c: i % BAUBLE_PALETTES.length,
+                s: (i * 7 + 1) % 3,
+                isMiffy,
+                miffyStyle: isMiffy ? miffyCounter++ : 0,
+                d: (rr() * -3.6).toFixed(2)
+            };
+        });
+
+        /* ---- 5. Lush Storybook Christmas Tree + Chibby Topper + Hand-Wrapped Presents ---- */
+        (function buildTreeScene() {
+            let tree = `<defs>
+                <linearGradient id="treeBranchGrad1" x1="0%" y1="0%" x2="15%" y2="100%">
+                    <stop offset="0%" stop-color="#3a7554"/>
+                    <stop offset="60%" stop-color="#224f37"/>
+                    <stop offset="100%" stop-color="#133121"/>
+                </linearGradient>
+                <linearGradient id="treeBranchGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#458260"/>
+                    <stop offset="55%" stop-color="#26573d"/>
+                    <stop offset="100%" stop-color="#153624"/>
+                </linearGradient>
+                <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#4a2b18"/>
+                    <stop offset="45%" stop-color="#6b4126"/>
+                    <stop offset="100%" stop-color="#3b2112"/>
+                </linearGradient>
+                <radialGradient id="snowGround" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fbf4e6" stop-opacity="0.22"/>
+                    <stop offset="70%" stop-color="#e8d8c3" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#e8d8c3" stop-opacity="0"/>
+                </radialGradient>
+            </defs>`;
+
+            // Soft snowy ground shadow under tree and gifts
+            tree += `<ellipse cx="230" cy="532" rx="195" ry="22" fill="url(#snowGround)"/>`;
+
+            // Storybook tree trunk with bark lines
+            tree += `<path d="M210,456 L213,522 Q230,527 247,522 L250,456 Z" fill="url(#trunkGrad)" stroke="#2b160b" stroke-width="1.8"/>`;
+            tree += `<path d="M222,468 L222,516 M236,464 L235,518" stroke="#2b160b" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>`;
+
+            // Organic, multi-layered hand-drawn evergreen boughs (from bottom tier up)
+            tree += '<g filter="url(#wc-soft)">';
+            // Bottom Tier
+            tree += `<path d="M230,224
+                C200,275 135,355 52,448
+                C66,458 84,452 96,445
+                C106,462 126,464 142,454
+                C156,470 180,472 198,460
+                C214,474 246,474 262,460
+                C280,472 304,470 318,454
+                C334,464 354,462 364,445
+                C376,452 394,458 408,448
+                C325,355 260,275 230,224 Z"
+                fill="url(#treeBranchGrad1)" stroke="#0d2217" stroke-width="2" stroke-linejoin="round"/>`;
+
+            // Soft snow-dusted tips on bottom tier
+            tree += `<path d="M54,447 C67,455 83,450 95,444 C82,445 69,445 54,447 Z
+                M365,444 C377,450 393,455 406,447 C391,445 378,445 365,444 Z
+                M144,454 C158,467 179,469 196,459 C179,461 160,460 144,454 Z
+                M264,459 C281,469 302,467 316,454 C300,460 281,461 264,459 Z"
+                fill="#f5ede0" opacity="0.5"/>`;
+
+            // Middle Tier
+            tree += `<path d="M230,156
+                C205,198 156,262 98,330
+                C112,340 128,335 140,328
+                C152,344 172,345 186,335
+                C202,348 220,348 230,338
+                C240,348 258,348 274,335
+                C288,345 308,344 320,328
+                C332,335 348,340 362,330
+                C304,262 255,198 230,156 Z"
+                fill="url(#treeBranchGrad2)" stroke="#0d2217" stroke-width="2" stroke-linejoin="round"/>`;
+
+            // Soft snow-dusted tips on middle tier
+            tree += `<path d="M100,329 C113,337 127,333 139,327 C126,328 113,328 100,329 Z
+                M321,327 C333,333 347,337 360,329 C347,328 334,328 321,327 Z
+                M188,335 C203,345 219,346 229,337 C215,339 201,338 188,335 Z"
+                fill="#f5ede0" opacity="0.52"/>`;
+
+            // Top Tier
+            tree += `<path d="M230,96
+                C210,130 176,174 140,218
+                C152,226 165,222 175,216
+                C186,229 204,230 216,221
+                C224,228 236,228 244,221
+                C256,230 274,229 285,216
+                C295,222 308,226 320,218
+                C284,174 250,130 230,96 Z"
+                fill="url(#treeBranchGrad1)" stroke="#0d2217" stroke-width="2" stroke-linejoin="round"/>`;
+
+            // Subtle interior pine needle brush strokes for painterly depth
+            tree += `<path d="M196,175 Q214,186 232,174 M168,266 Q204,284 242,265 M234,285 Q268,298 298,278 M124,376 Q178,402 224,380 M238,392 Q288,412 338,382" fill="none" stroke="#122e1f" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>`;
+            tree += '</g>';
+
+            // ---- ADORABLE CHIBBY AS THE GLOWING TREE TOPPER (inspired by reference portrait) ----
+            tree += `<g class="chibby-topper">
+                <!-- Faint warm golden starlight aura around Chibby -->
+                <circle class="chibby-aura" cx="230" cy="52" r="58" fill="url(#chibbyAuraGrad)"/>
+                <circle class="chibby-aura" cx="230" cy="52" r="36" fill="url(#chibbyAuraGrad)" style="animation-delay:-1.8s"/>
+
+                <g class="chibby-float">
+                    <!-- Delicate hand-drawn sparkles & tiny hearts around Chibby -->
+                    <path d="M180,34 L181.6,38.4 L186,40 L181.6,41.6 L180,46 L178.4,41.6 L174,40 L178.4,38.4 Z" fill="#fff3c4" opacity="0.92"/>
+                    <path d="M279,30 L280.3,33.7 L284,35 L280.3,36.3 L279,40 L277.7,36.3 L274,35 L277.7,33.7 Z" fill="#fff3c4" opacity="0.88"/>
+                    <path d="M188,63 C186.5,61.2 184,62.2 184,64.2 C184,66.5 188,69 188,69 C188,69 192,66.5 192,64.2 C192,62.2 189.5,61.2 188,63 Z" fill="#f7b7c0" opacity="0.8"/>
+                    <circle cx="272" cy="64" r="2" fill="#ffe699"/>
+
+                    <!-- Floating little golden star halo above Chibby's bald head -->
+                    <ellipse cx="230" cy="13" rx="14" ry="3.3" fill="none" stroke="#ffd97d" stroke-width="2.2" filter="url(#warm-halo)"/>
+
+                    <!-- Little angel/star wings peeking behind Chibby's dark hoodie -->
+                    <path d="M210,72 C196,65 192,74 201,79 C197,83 203,87 211,81 Z" fill="#fffaf0" stroke="#381814" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M250,72 C264,65 268,74 259,79 C263,83 257,87 249,81 Z" fill="#fffaf0" stroke="#381814" stroke-width="1.4" stroke-linejoin="round"/>
+
+                    <!-- Cozy dark charcoal/black hoodie shoulders & hood collar sitting atop the pine tip -->
+                    <path d="M206,74 C205,83 209,93 218,95 L242,95 C251,93 255,83 254,74 C250,69 244,67 238,67 L222,67 C216,67 210,69 206,74 Z"
+                        fill="#262528" stroke="#141315" stroke-width="1.7" stroke-linejoin="round"/>
+                    <!-- Soft charcoal shading & hoodie folds -->
+                    <path d="M212,73 Q230,81 248,73" fill="none" stroke="#3c3a40" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M216,78 Q230,85 244,78" fill="none" stroke="#171618" stroke-width="1.5" stroke-linecap="round"/>
+                    <!-- Hoodie drawstrings -->
+                    <path d="M224,78 L223,88 M236,78 L237,88" stroke="#4a484f" stroke-width="1.5" stroke-linecap="round"/>
+
+                    <!-- Ears -->
+                    <ellipse cx="206.5" cy="48" rx="3.4" ry="5.5" fill="#9c6b49" stroke="#2b1710" stroke-width="1.5"/>
+                    <path d="M206.5,45.5 Q205.5,48 206.8,50.5" fill="none" stroke="#5e3a23" stroke-width="1.1" stroke-linecap="round"/>
+                    <ellipse cx="253.5" cy="48" rx="3.4" ry="5.5" fill="#9c6b49" stroke="#2b1710" stroke-width="1.5"/>
+                    <path d="M253.5,45.5 Q254.5,48 253.2,50.5" fill="none" stroke="#5e3a23" stroke-width="1.1" stroke-linecap="round"/>
+
+                    <!-- Chibby's warm South Asian chibi head (bald crown + rounded cheeks) -->
+                    <path d="M208,45 C207,27 217,19 230,19 C243,19 253,27 252,45 C252,61 243,69 230,69 C217,69 208,61 208,45 Z"
+                        fill="#a8744f" stroke="#2b1710" stroke-width="1.7"/>
+                    <!-- Soft warm forehead highlight on bald crown -->
+                    <ellipse cx="225" cy="27" rx="8.5" ry="4" fill="#c9956f" opacity="0.5" transform="rotate(-12 225 27)"/>
+
+                    <!-- Full dark beard & mustache matching reference portrait -->
+                    <path d="M208.5,46
+                        C208,58 216,70 230,70
+                        C244,70 252,58 251.5,46
+                        C250.5,52 247.5,57 243,59
+                        C239,55 234,54 230,54
+                        C226,54 221,55 217,59
+                        C212.5,57 209.5,52 208.5,46 Z"
+                        fill="#1e1715" stroke="#120d0c" stroke-width="1.3" stroke-linejoin="round"/>
+                    <!-- Soul patch / chin beard texture under smile -->
+                    <path d="M225,62 Q230,65 235,62" fill="none" stroke="#332824" stroke-width="1.3" stroke-linecap="round"/>
+
+                    <!-- Expressive dark eyebrows -->
+                    <path d="M214,39.5 Q219.5,37 225,39.2" fill="none" stroke="#1b1412" stroke-width="2.1" stroke-linecap="round"/>
+                    <path d="M235,39.2 Q240.5,37 246,39.5" fill="none" stroke="#1b1412" stroke-width="2.1" stroke-linecap="round"/>
+
+                    <!-- Warm dark smiling eyes with sparkle catchlights -->
+                    <ellipse cx="219.5" cy="44.5" rx="2.7" ry="2.5" fill="#1b120e"/>
+                    <circle cx="218.6" cy="43.6" r="0.95" fill="#ffffff"/>
+                    <ellipse cx="240.5" cy="44.5" rx="2.7" ry="2.5" fill="#1b120e"/>
+                    <circle cx="239.6" cy="43.6" r="0.95" fill="#ffffff"/>
+
+                    <!-- Gentle nose bridge & tip -->
+                    <path d="M230,43.5 L228.8,49.5 Q230,51 232,49.8" fill="none" stroke="#5e3922" stroke-width="1.4" stroke-linecap="round"/>
+
+                    <!-- Round thin silver/wire-frame glasses -->
+                    <g stroke="#d8d4ce" stroke-width="1.45" fill="rgba(255, 255, 255, 0.1)">
+                        <rect x="211.5" y="39.5" width="15.5" height="11.5" rx="5.5"/>
+                        <rect x="233" y="39.5" width="15.5" height="11.5" rx="5.5"/>
+                        <!-- Glasses bridge & temple arms -->
+                        <path d="M227,44.2 Q230,43 233,44.2" fill="none"/>
+                        <path d="M208,43.5 L211.5,44.2 M248.5,44.2 L252,43.5" fill="none"/>
+                    </g>
+
+                    <!-- Bright, warm open smile -->
+                    <path d="M223,56.5 Q230,62.5 237,56.5 Q230,57.5 223,56.5 Z"
+                        fill="#fffaf4" stroke="#2b1710" stroke-width="1.2" stroke-linejoin="round"/>
+                </g>
+            </g>`;
+
+            // ---- HAND-DRAWN STORYBOOK WRAPPED PRESENTS UNDER THE TREE ----
+            tree += `<g class="storybook-gifts">
+                <!-- Gift 1 (Left): Kraft brown paper box with hand-tied crimson velvet ribbon & gift tag -->
+                <g transform="translate(52, 474)">
+                    <path d="M4,12 L68,10 L70,58 L6,60 Z" fill="#cfa87e" stroke="#381814" stroke-width="1.7" stroke-linejoin="round"/>
+                    <!-- Subtle kraft paper grain -->
+                    <path d="M12,24 L26,23 M48,46 L62,45" stroke="#a67f56" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+                    <!-- Box lid overhang -->
+                    <path d="M1,7 L71,5 L71,14 L1,16 Z" fill="#dbb68e" stroke="#381814" stroke-width="1.6" stroke-linejoin="round"/>
+                    <!-- Vertical & horizontal crimson ribbon -->
+                    <path d="M31,6 L41,6 L42,59 L32,59 Z" fill="#9e2a2b" stroke="#381814" stroke-width="1.4"/>
+                    <path d="M3,32 L69,30 L69,38 L3,40 Z" fill="#9e2a2b" stroke="#381814" stroke-width="1.4"/>
+                    <!-- Hand-tied fabric bow -->
+                    <path d="M36,6 C24,-5 12,1 18,9 C22,14 31,10 36,6 Z" fill="#b83234" stroke="#381814" stroke-width="1.4"/>
+                    <path d="M36,6 C48,-5 60,1 54,9 C50,14 41,10 36,6 Z" fill="#b83234" stroke="#381814" stroke-width="1.4"/>
+                    <circle cx="36" cy="6" r="3.5" fill="#821d1e" stroke="#381814" stroke-width="1.3"/>
+                    <!-- Dangling cream paper gift tag -->
+                    <path d="M38,8 L52,18 L48,25 L36,15 Z" fill="#fbf4e6" stroke="#381814" stroke-width="1.2" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Gift 2 (Front Left): Tall cream & botanical-green striped parcel -->
+                <g transform="translate(130, 488)">
+                    <path d="M3,8 L48,9 L47,48 L2,47 Z" fill="#f5ead6" stroke="#381814" stroke-width="1.6" stroke-linejoin="round"/>
+                    <!-- Painted sage stripes -->
+                    <path d="M12,9 L11,47 M22,9 L21,47 M32,9 L31,47 M41,9 L40,47" stroke="#5c8a6e" stroke-width="2.2" opacity="0.75"/>
+                    <!-- Gold twine & bow -->
+                    <path d="M22,8 L28,8 L27,48 L21,48 Z" fill="#d9a74a" stroke="#381814" stroke-width="1.3"/>
+                    <path d="M25,8 C17,-1 9,4 14,10 C18,13 22,10 25,8 Z" fill="#e6b85c" stroke="#381814" stroke-width="1.3"/>
+                    <path d="M25,8 C33,-1 41,4 36,10 C32,13 28,10 25,8 Z" fill="#e6b85c" stroke="#381814" stroke-width="1.3"/>
+                </g>
+
+                <!-- Gift 3 (Right): Deep forest-green box with golden polka dots & dusty rose ribbon -->
+                <g transform="translate(326, 476)">
+                    <path d="M3,11 L74,13 L72,58 L2,56 Z" fill="#26543c" stroke="#381814" stroke-width="1.7" stroke-linejoin="round"/>
+                    <!-- Polka dots -->
+                    <circle cx="16" cy="24" r="2" fill="#f6dfa4" opacity="0.85"/>
+                    <circle cx="58" cy="25" r="2" fill="#f6dfa4" opacity="0.85"/>
+                    <circle cx="15" cy="45" r="2" fill="#f6dfa4" opacity="0.85"/>
+                    <circle cx="59" cy="46" r="2" fill="#f6dfa4" opacity="0.85"/>
+                    <!-- Box lid -->
+                    <path d="M0,6 L77,8 L77,16 L0,14 Z" fill="#31694c" stroke="#381814" stroke-width="1.6" stroke-linejoin="round"/>
+                    <!-- Dusty rose / cream ribbon -->
+                    <path d="M33,7 L43,7 L42,57 L32,57 Z" fill="#e39aa6" stroke="#381814" stroke-width="1.4"/>
+                    <path d="M2,31 L75,33 L75,40 L2,38 Z" fill="#e39aa6" stroke="#381814" stroke-width="1.4"/>
+                    <!-- Soft bow -->
+                    <path d="M38,7 C26,-4 14,2 20,10 C24,14 33,10 38,7 Z" fill="#ebaab5" stroke="#381814" stroke-width="1.4"/>
+                    <path d="M38,7 C50,-4 62,2 56,10 C52,14 43,10 38,7 Z" fill="#ebaab5" stroke="#381814" stroke-width="1.4"/>
+                    <circle cx="38" cy="7" r="3.4" fill="#c97987" stroke="#381814" stroke-width="1.3"/>
+                </g>
+
+                <!-- Gift 4 (Small Accent Right): Cozy crimson & gold mini gift -->
+                <g transform="translate(274, 496)">
+                    <path d="M2,6 L42,5 L43,39 L3,40 Z" fill="#9e2a2b" stroke="#381814" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M19,5 L26,5 L26,39 L19,39 Z" fill="#f6dfa4" stroke="#381814" stroke-width="1.3"/>
+                    <path d="M22,5 C15,-2 8,2 13,7 C16,10 20,7 22,5 Z" fill="#f6dfa4" stroke="#381814" stroke-width="1.3"/>
+                    <path d="M22,5 C29,-2 36,2 31,7 C28,10 24,7 22,5 Z" fill="#f6dfa4" stroke="#381814" stroke-width="1.3"/>
+                </g>
+            </g>`;
+
+            $('xTree').innerHTML = `<svg viewBox="0 0 460 560" aria-hidden="true" data-nofix>${tree}</svg>`;
+        })();
+
+        /* ---- 6. Game State & Persistence ---- */
+        const KEY = 'xmas29-ornaments-v2';
+        let opened = [];
+        try {
+            const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+            if (Array.isArray(raw)) {
+                opened = raw.filter(i => Number.isInteger(i) && i >= 0 && i < ORN.length);
+            }
+        } catch (e) { }
+
+        // Safety guard: if a previous session already cleared all ornaments so the tree appears empty,
+        // automatically restore unopened ornaments if none remain on the tree.
+        if (opened.length >= ORN.length) {
+            opened = [];
+            try {
+                localStorage.removeItem(KEY);
+            } catch (e) { }
+        }
+
+        const save = () => {
+            try {
+                localStorage.setItem(KEY, JSON.stringify(opened));
+            } catch (e) { }
+        };
+        const foundIds = () => opened.filter(i => ORN[i] && ORN[i].kind === 's');
+        const total = SWEET.length;
+
+        function slots() {
+            const got = foundIds();
+            $('xShelf').replaceChildren(...Array.from({ length: total }, (_, n) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'x-slot';
+                if (got[n] != null) {
+                    const o = ORN[got[n]];
+                    b.classList.add('got');
+                    b.innerHTML = ornSVG(o);
+                    b.setAttribute('aria-label', 'read message again');
+                    b.onclick = () => show(o, true);
+                } else {
+                    b.disabled = true;
+                }
+                return b;
+            }));
+        }
+
+        function update() {
+            const f = foundIds().length;
+            $('xFound').textContent = f;
+            $('xBar').style.width = (f / total * 100) + '%';
+            $('xLeft').textContent = ORN.length - opened.length;
+            slots();
+        }
+
+        const host = $('xTree');
+        ORN.forEach(o => {
+            if (opened.includes(o.i)) return;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'x-orn';
+            b.setAttribute('aria-label', o.isMiffy ? 'open miffy ornament' : 'open ornament');
+            b.style.cssText = `--x:${(o.x / 460 * 100).toFixed(2)}%;--y:${(o.y / 560 * 100).toFixed(2)}%;--d:${o.d}s`;
+            b.innerHTML = ornSVG(o);
+            b.addEventListener('click', () => {
+                b.classList.add('pop');
+                setTimeout(() => b.remove(), 550);
+                opened.push(o.i);
+                save();
+                update();
+                show(o, false);
+            });
+            host.appendChild(b);
+        });
+
+        /* ---- 7. Modal Popup ---- */
+        let afterClose = null;
+        function show(o, again) {
+            const sweet = o.kind === 's';
+            const all = foundIds().length === total;
+            $('xMIcon').innerHTML = ornSVG(o);
+            $('xMTitle').innerHTML = sweet ? 'a sweet message' : 'gotcha<span class="x-bang">!</span>';
+            $('xMText').textContent = o.msg + (sweet && all && !again ? '  you found all 12! a letter from santa just arrived...' : '');
+            $('xMClose').textContent = sweet && all && !again ? 'open the letter' : (sweet ? 'close' : 'keep looking');
+            $('xModal').classList.add('open');
+            $('xMClose').focus();
+            afterClose = () => {
+                if (all) reveal();
+            };
+        }
+
+        function closeModal() {
+            $('xModal').classList.remove('open');
+            if (afterClose) {
+                const f = afterClose;
+                afterClose = null;
+                f();
+            }
+        }
+
+        $('xMClose').onclick = closeModal;
+        $('xModal').addEventListener('click', e => {
+            if (e.target.id === 'xModal') closeModal();
+        });
+        addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                if ($('xModal').classList.contains('open')) closeModal();
+                if ($('xConfirmModal').classList.contains('open')) $('xConfirmModal').classList.remove('open');
+            }
+        });
+
+        /* ---- 8. Santa's Letter Self-Writing Reveal ---- */
+        function reveal() {
+            const sec = $('xLetterSec');
+            if (!sec.hidden) return;
+            sec.hidden = false;
+            setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+            const box = $('xLetterText');
+            const chars = [];
+            box.replaceChildren();
+
+            LETTER.split('\n').forEach((line, li, all) => {
+                line.split(' ').forEach((w, wi, ws) => {
+                    const sp = document.createElement('span');
+                    sp.className = 'x-w';
+                    [...w].forEach(c => {
+                        const s = document.createElement('span');
+                        s.className = c === '!' ? 'x-ch x-bang' : 'x-ch';
+                        s.textContent = c;
+                        sp.appendChild(s);
+                        chars.push(s);
+                    });
+                    box.appendChild(sp);
+                    if (wi < ws.length - 1) box.appendChild(document.createTextNode(' '));
+                });
+                if (li < all.length - 1) {
+                    box.appendChild(document.createElement('br'));
+                    if (!line) chars.push(null);
+                }
+            });
+
+            let i = 0;
+            const step = () => {
+                if (i >= chars.length) return;
+                const c = chars[i++];
+                let d = SPEED;
+                if (c) {
+                    c.classList.add('on');
+                    if (/[,;]/.test(c.textContent)) d += 120;
+                    if (/[.!?]/.test(c.textContent)) d += 300;
+                } else {
+                    d += 250;
+                }
+                setTimeout(step, d);
+            };
+            setTimeout(step, 900);
+
+            $('xCard').onclick = () => {
+                i = chars.length;
+                chars.forEach(c => c && c.classList.add('on'));
+                $('xSkip').hidden = true;
+            };
+        }
+
+        /* Custom reset flow (replaces browser confirm() dialog) */
+        $('xReset').onclick = () => {
+            $('xConfirmModal').classList.add('open');
+            $('xCCancel').focus();
+        };
+        $('xCCancel').onclick = () => $('xConfirmModal').classList.remove('open');
+        $('xConfirmModal').addEventListener('click', e => {
+            if (e.target.id === 'xConfirmModal') $('xConfirmModal').classList.remove('open');
+        });
+        $('xCOk').onclick = () => {
+            try {
+                localStorage.removeItem(KEY);
+            } catch (e) { }
+            location.reload();
+        };
+
+        update();
+        if (foundIds().length === total) reveal();
+
+        /* ---- 9. Gentle Falling Snow ---- */
+        (function () {
+            const c = $('xSnow');
+            const x = c.getContext('2d');
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            let W, H;
+            const fl = [];
+            const rs = () => {
+                W = c.width = innerWidth;
+                H = c.height = innerHeight;
+            };
+            rs();
+            addEventListener('resize', rs);
+
+            for (let i = 0; i < 48; i++) {
+                fl.push({
+                    x: Math.random() * innerWidth,
+                    y: Math.random() * innerHeight,
+                    r: 1 + Math.random() * 2.3,
+                    v: 0.25 + Math.random() * 0.65,
+                    d: Math.random() * 6,
+                    a: 0.35 + Math.random() * 0.45
+                });
+            }
+
+            (function t() {
+                x.clearRect(0, 0, W, H);
+                fl.forEach(f => {
+                    f.y += f.v;
+                    f.d += 0.01;
+                    f.x += Math.sin(f.d) * 0.38;
+                    if (f.y > H + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * W;
+                    }
+                    x.fillStyle = `rgba(255, 248, 236, ${f.a})`;
+                    x.beginPath();
+                    x.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    x.fill();
+                });
+                requestAnimationFrame(t);
+            })();
+        })();
+    </script>
+    <script src="nav.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

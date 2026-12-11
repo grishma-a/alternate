@@ -7,7 +7,8 @@ const LINKS = [
     { label: "coffee", href: "coffee.html", external: false },
     { label: "hats", href: "hats.html", external: false },
     { label: "27 months", href: "27months.html", external: false },
-    { label: "28 months", href: "28months.html", external: false }
+    { label: "28 months", href: "28months.html", external: false },
+    { label: "29 months", href: "29months.html", external: false },
     // { label: "Next page", href: "next-page.html", external: false },
 ];
 
