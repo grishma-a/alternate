@@ -127,7 +127,7 @@
         .x-hud {
             top: calc(10px + env(safe-area-inset-top, 0px));
             z-index: 15;
-            max-width: 410px;
+            max-width: 460px;
             margin: 0 auto;
             padding: 0.65rem 1.15rem 0.75rem;
             border-radius: 20px;
@@ -626,7 +626,7 @@
                     yChannelSelector="G" />
             </filter>
             <!-- Warm fairy light / Chibby star halo glow -->
-            <filter id="warm-halo" x="-60%" y="-60%" width="220%" height="220%">
+            <filter id="warm-halo" x="-100%" y="-300%" width="300%" height="700%">
                 <feGaussianBlur stdDeviation="5" result="blur" />
                 <feMerge>
                     <feMergeNode in="blur" />
@@ -664,7 +664,7 @@
                 <svg id="xWreath" viewBox="0 0 320 350" aria-hidden="true" data-nofix></svg>
                 <div class="x-num">29</div>
             </div>
-            <h1>merry christmas, chibby</h1>
+            <h1>merry grishmas, chibby</h1>
             <p class="x-tag">29 months of gribby · christmas edition</p>
         </header>
 
@@ -742,47 +742,40 @@
     <script>
         /* ============ EDIT YOUR WORDS HERE ============ */
         const SWEET = [   // exactly 12: the real messages
-            "you're my favorite person to come home to.",
-            "i fall for you a little more every single month.",
-            "29 months in and you still give me butterflies.",
-            "nobody makes me laugh the way you do.",
-            "every goodbye is worth it because of every hello.",
-            "you make ordinary days feel like christmas morning.",
-            "i'd pick you out of every crowd, every time.",
-            "thank you for being my safe place.",
-            "all my favorite memories have you in them.",
-            "you're the best gift i never knew i needed.",
-            "i love the way you look at me.",
-            "i can't wait for every christmas with you."
+            "i could search my whole life trying to find a word greater than lucky, but it still wont explain what i feel about you",
+            "you have shown me what it feels like to both feel unconditional love and give unconditional love",
+            "as long as im alive you will always have someone who is proud of everything youve accomplished",
+            "even on ordinary days, a part of me will always wish that you were here with me to live life together",
+            "you make me wanna take the longer route home so i can show you more and talk to you longer",
+            "when were together you make me believe theres no such thing as wasting time",
+            "everytime i see something beautiful i think of you",
+            "you make me feel nostalgic for moments were still living",
+            "all my favorite memories have you in them",
+            "i wanna make you feel loved even on the days you dont feel lovable",
+            "baby grishi would be so proud of me choosing you to be my forever",
+            "i hope life gives us time to celebrate a thousand different versions of ourselves together"
         ];
         const GOTCHA = [  // tricky ornaments without raw AI emojis
-            "gotcha! this one is just a hollow glass bauble. keep looking!",
-            "nope! a sneaky little reindeer nibbled the note out of this one.",
-            "gotcha! just a tiny piece of charcoal. (don't worry, you're still on the nice list.)",
-            "plot twist: this ornament is completely empty inside.",
-            "wrong one! but you look awfully cute searching the branches.",
-            "gotcha! santa says check a little higher—or lower.",
-            "what do you call a snowman with a six pack? an abdominal snowman. (that's the whole note, sorry.)",
-            "oops, just a pinch of gold dust in this one. keep going!",
-            "gotcha! miffy hid the sweet messages a little better than that.",
-            "not this one... though you're definitely getting warmer."
+            "i gotcha noooooseeeeee",
+            "oh no these sweet messages are hidden in deeper cracks than your crevices",
+            "no pound of rice here",
+            "this ornament is as empty as your armpit after i eat out the deoderant clusters",
+            "this ornament is empty like my stomach bc im skinnyyyyyyy",
+            "bad juju here",
+            "theres no sweet messages but if youre a good boy i can still dance for the bacon",
+            "wheres the ornaments, wheres baldoooooo",
+            "not froken to",
+            "this ornament is as dehydrated as you after i suck the moisture out of you"
         ];
         const LETTER = `dear chibby,
 
-ho ho hello! it's me, santa. i have been checking my list (twice, like always) and your name keeps showing up with a gold star.
+        ho ho hello chibby, happy 29 months. were so close to having 2.5 years together, and then forever more after that. i wanted to let you know that even when we're miles apart, you make me feel like it's christmas morning. 29 months in, and my biggest wish is more hellos than goodbyes, and no more tears at airport terminals.
 
-a very special someone wrote to me this year. her name is grishi, and she had so much to say about you. she says you're her best friend, her safe place, and her favorite part of every single day. she says that even when you're miles apart, you make her feel like it's christmas morning.
+        i dont think youll ever fully understand what it means to me that you exist in my life.  out of all the people i couldve met somehow i met you and somehow you became the one person i carry around with me even when you arent around. im grateful for every conversation, every grocery store run you made to kept me full and happy, every laugh that made my stomach hurt, every stupid little moment that probably meant nothing at the time but somehow stayed with me. im grateful for the days you made me feel understood without me having to explain myself, for the times you stayed when i wasnt the easiest person to love, and for every little piece of yourself you trusted me enough to show. there are things about you that you probably didnt notice, like the way you talk about coffee when youre excited, the little sleep habits you have, and the way your presence can make a completley ordinary day feel like a holiday. i love you for all of it, and i hope you know that i will always be here to love you back. i remember these things because i care about you more than i know how to explain. and if one day you forget, i hope you remember that i will always be here to remind you. you leave pieces of yourself in places i didnt know could hold memories. you changed the way songs feel, how places look, and how certain moments live in my head. im so glad that i get to know you, that i get to laugh with you and hold you and care about you, and that i get to call you mine. cheers to 29 months, and for all the rest of the months we get to share together in the future. i love you more than words can say, and i hope this letter reminds you of that. youre my world, never forget that.
 
-she also told me that 29 months in, her biggest wish isn't toys or presents. it's more hellos than goodbyes, and a lifetime of christmases side by side.
+        merry christmas, chibby
+        grishi maraj <3`;
 
-my elves looked into it, and i have some official news: you are, without a doubt, on the nicest of the nice list.
-
-thank you for loving her the way you do. keep taking care of each other.
-
-merry christmas, chibby!
-with love from the north pole,
-santa claus
-(and grishi, who loves you more than all the cookies in the world)`;
         const SPEED = 20;   // ms per letter while the letter writes itself
         /* ============================================== */
 
@@ -1220,85 +1213,86 @@ santa claus
             tree += '</g>';
 
             // ---- ADORABLE CHIBBY AS THE GLOWING TREE TOPPER (inspired by reference portrait) ----
-            tree += `<g class="chibby-topper">
-                <!-- Faint warm golden starlight aura around Chibby -->
-                <circle class="chibby-aura" cx="230" cy="52" r="58" fill="url(#chibbyAuraGrad)"/>
-                <circle class="chibby-aura" cx="230" cy="52" r="36" fill="url(#chibbyAuraGrad)" style="animation-delay:-1.8s"/>
 
-                <g class="chibby-float">
-                    <!-- Delicate hand-drawn sparkles & tiny hearts around Chibby -->
-                    <path d="M180,34 L181.6,38.4 L186,40 L181.6,41.6 L180,46 L178.4,41.6 L174,40 L178.4,38.4 Z" fill="#fff3c4" opacity="0.92"/>
-                    <path d="M279,30 L280.3,33.7 L284,35 L280.3,36.3 L279,40 L277.7,36.3 L274,35 L277.7,33.7 Z" fill="#fff3c4" opacity="0.88"/>
-                    <path d="M188,63 C186.5,61.2 184,62.2 184,64.2 C184,66.5 188,69 188,69 C188,69 192,66.5 192,64.2 C192,62.2 189.5,61.2 188,63 Z" fill="#f7b7c0" opacity="0.8"/>
-                    <circle cx="272" cy="64" r="2" fill="#ffe699"/>
+            // ---- CHIBBY IMAGE AS THE GLOWING TREE TOPPER ----
+            tree += `<g class="chibby-topper" transform="translate(0, 40)">
 
-                    <!-- Floating little golden star halo above Chibby's bald head -->
-                    <ellipse cx="230" cy="13" rx="14" ry="3.3" fill="none" stroke="#ffd97d" stroke-width="2.2" filter="url(#warm-halo)"/>
+            <!-- Warm golden aura behind Chibby -->
+            <circle class="chibby-aura"
+                cx="230" cy="48" r="65"
+                fill="url(#chibbyAuraGrad)"/>
 
-                    <!-- Little angel/star wings peeking behind Chibby's dark hoodie -->
-                    <path d="M210,72 C196,65 192,74 201,79 C197,83 203,87 211,81 Z" fill="#fffaf0" stroke="#381814" stroke-width="1.4" stroke-linejoin="round"/>
-                    <path d="M250,72 C264,65 268,74 259,79 C263,83 257,87 249,81 Z" fill="#fffaf0" stroke="#381814" stroke-width="1.4" stroke-linejoin="round"/>
+            <circle class="chibby-aura"
+                cx="230" cy="48" r="43"
+                fill="url(#chibbyAuraGrad)"
+                style="animation-delay:-1.8s"/>
 
-                    <!-- Cozy dark charcoal/black hoodie shoulders & hood collar sitting atop the pine tip -->
-                    <path d="M206,74 C205,83 209,93 218,95 L242,95 C251,93 255,83 254,74 C250,69 244,67 238,67 L222,67 C216,67 210,69 206,74 Z"
-                        fill="#262528" stroke="#141315" stroke-width="1.7" stroke-linejoin="round"/>
-                    <!-- Soft charcoal shading & hoodie folds -->
-                    <path d="M212,73 Q230,81 248,73" fill="none" stroke="#3c3a40" stroke-width="2.2" stroke-linecap="round"/>
-                    <path d="M216,78 Q230,85 244,78" fill="none" stroke="#171618" stroke-width="1.5" stroke-linecap="round"/>
-                    <!-- Hoodie drawstrings -->
-                    <path d="M224,78 L223,88 M236,78 L237,88" stroke="#4a484f" stroke-width="1.5" stroke-linecap="round"/>
+            <g class="chibby-float">
 
-                    <!-- Ears -->
-                    <ellipse cx="206.5" cy="48" rx="3.4" ry="5.5" fill="#9c6b49" stroke="#2b1710" stroke-width="1.5"/>
-                    <path d="M206.5,45.5 Q205.5,48 206.8,50.5" fill="none" stroke="#5e3a23" stroke-width="1.1" stroke-linecap="round"/>
-                    <ellipse cx="253.5" cy="48" rx="3.4" ry="5.5" fill="#9c6b49" stroke="#2b1710" stroke-width="1.5"/>
-                    <path d="M253.5,45.5 Q254.5,48 253.2,50.5" fill="none" stroke="#5e3a23" stroke-width="1.1" stroke-linecap="round"/>
+                <!-- Little golden halo above his head -->
+                <ellipse cx="230" cy="4"
+                    rx="17" ry="4"
+                    fill="none"
+                    stroke="#ffd97d"
+                    stroke-width="2.2"
+                    filter="url(#warm-halo)"/>
 
-                    <!-- Chibby's warm South Asian chibi head (bald crown + rounded cheeks) -->
-                    <path d="M208,45 C207,27 217,19 230,19 C243,19 253,27 252,45 C252,61 243,69 230,69 C217,69 208,61 208,45 Z"
-                        fill="#a8744f" stroke="#2b1710" stroke-width="1.7"/>
-                    <!-- Soft warm forehead highlight on bald crown -->
-                    <ellipse cx="225" cy="27" rx="8.5" ry="4" fill="#c9956f" opacity="0.5" transform="rotate(-12 225 27)"/>
+                <!-- Angel wings BEHIND Chibby -->
+                <path
+                    d="M207,55 C190,45 183,56 195,68
+                    C190,77 202,82 215,70 Z"
+                    fill="#fffaf0"
+                    stroke="#d9c8ad"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"/>
 
-                    <!-- Full dark beard & mustache matching reference portrait -->
-                    <path d="M208.5,46
-                        C208,58 216,70 230,70
-                        C244,70 252,58 251.5,46
-                        C250.5,52 247.5,57 243,59
-                        C239,55 234,54 230,54
-                        C226,54 221,55 217,59
-                        C212.5,57 209.5,52 208.5,46 Z"
-                        fill="#1e1715" stroke="#120d0c" stroke-width="1.3" stroke-linejoin="round"/>
-                    <!-- Soul patch / chin beard texture under smile -->
-                    <path d="M225,62 Q230,65 235,62" fill="none" stroke="#332824" stroke-width="1.3" stroke-linecap="round"/>
+                <path
+                    d="M253,55 C270,45 277,56 265,68
+                    C270,77 258,82 245,70 Z"
+                    fill="#fffaf0"
+                    stroke="#d9c8ad"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"/>
 
-                    <!-- Expressive dark eyebrows -->
-                    <path d="M214,39.5 Q219.5,37 225,39.2" fill="none" stroke="#1b1412" stroke-width="2.1" stroke-linecap="round"/>
-                    <path d="M235,39.2 Q240.5,37 246,39.5" fill="none" stroke="#1b1412" stroke-width="2.1" stroke-linecap="round"/>
+                <!-- YOUR TRANSPARENT CHIBBY IMAGE -->
+                <image
+                    href="images/chibby-topper.png"
+                    x="174"
+                    y="-5"
+                    width="112"
+                    height="105"
+                    preserveAspectRatio="xMidYMid meet"
+                    filter="url(#warm-halo)"
+                />
 
-                    <!-- Warm dark smiling eyes with sparkle catchlights -->
-                    <ellipse cx="219.5" cy="44.5" rx="2.7" ry="2.5" fill="#1b120e"/>
-                    <circle cx="218.6" cy="43.6" r="0.95" fill="#ffffff"/>
-                    <ellipse cx="240.5" cy="44.5" rx="2.7" ry="2.5" fill="#1b120e"/>
-                    <circle cx="239.6" cy="43.6" r="0.95" fill="#ffffff"/>
+                <!-- Floating golden sparkles -->
+                <path
+                    d="M180,24 L182,30 L188,32 L182,34
+                    L180,40 L178,34 L172,32 L178,30 Z"
+                    fill="#fff3c4"
+                    opacity="0.95"/>
 
-                    <!-- Gentle nose bridge & tip -->
-                    <path d="M230,43.5 L228.8,49.5 Q230,51 232,49.8" fill="none" stroke="#5e3922" stroke-width="1.4" stroke-linecap="round"/>
+                <path
+                    d="M280,29 L282,35 L288,37 L282,39
+                    L280,45 L278,39 L272,37 L278,35 Z"
+                    fill="#fff3c4"
+                    opacity="0.9"/>
 
-                    <!-- Round thin silver/wire-frame glasses -->
-                    <g stroke="#d8d4ce" stroke-width="1.45" fill="rgba(255, 255, 255, 0.1)">
-                        <rect x="211.5" y="39.5" width="15.5" height="11.5" rx="5.5"/>
-                        <rect x="233" y="39.5" width="15.5" height="11.5" rx="5.5"/>
-                        <!-- Glasses bridge & temple arms -->
-                        <path d="M227,44.2 Q230,43 233,44.2" fill="none"/>
-                        <path d="M208,43.5 L211.5,44.2 M248.5,44.2 L252,43.5" fill="none"/>
-                    </g>
+                <path
+                    d="M190,67 C188,64 184,65 184,68
+                    C184,72 190,75 190,75
+                    C190,75 196,72 196,68
+                    C196,65 192,64 190,67 Z"
+                    fill="#f7b7c0"
+                    opacity="0.85"/>
 
-                    <!-- Bright, warm open smile -->
-                    <path d="M223,56.5 Q230,62.5 237,56.5 Q230,57.5 223,56.5 Z"
-                        fill="#fffaf4" stroke="#2b1710" stroke-width="1.2" stroke-linejoin="round"/>
-                </g>
-            </g>`;
+                <circle cx="270" cy="67" r="2.5" fill="#ffe699"/>
+                <circle cx="195" cy="43" r="1.8" fill="#fff3c4"/>
+                <circle cx="263" cy="23" r="1.8" fill="#fff3c4"/>
+
+            </g>
+        </g>`;
+
 
             // ---- HAND-DRAWN STORYBOOK WRAPPED PRESENTS UNDER THE TREE ----
             tree += `<g class="storybook-gifts">
@@ -1442,8 +1436,9 @@ santa claus
             const sweet = o.kind === 's';
             const all = foundIds().length === total;
             $('xMIcon').innerHTML = ornSVG(o);
-            $('xMTitle').innerHTML = sweet ? 'a sweet message' : 'gotcha<span class="x-bang">!</span>';
-            $('xMText').textContent = o.msg + (sweet && all && !again ? '  you found all 12! a letter from santa just arrived...' : '');
+            $('xMTitle').innerHTML = sweet ? 'a sweet message' : 'gotcha  XD</span>';
+            $('xMText').innerHTML = o.msg + (sweet && all && !again ? '<br>&emsp;you found all 12 ornaments, now a letter from santa just arrived...' : '');
+
             $('xMClose').textContent = sweet && all && !again ? 'open the letter' : (sweet ? 'close' : 'keep looking');
             $('xModal').classList.add('open');
             $('xMClose').focus();

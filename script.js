@@ -13,7 +13,7 @@
     const DIGIT_TWEAK = { '2': 0.08 };
     /* ==================== */
 
-    const SAMPLE = '0123456789.,;:!?';     // makes the browser load every font file used for digits/punctuation
+    const SAMPLE = '0123456789.,;';     // makes the browser load every font file used for digits/punctuation
     const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|CANVAS|NOSCRIPT)$/;
     const api = window.fontFix = { numDown: 0, punctUp: 0, set, refresh: () => process(document.body) };
 
@@ -129,6 +129,15 @@ function lowerPunctuation(root = document.body) {
 
         textNode.replaceWith(fragment);
     });
+}
+function openPopup(message) {
+    const popup = document.getElementById("my-popup");
+    popup.querySelector(".message").textContent = message;
+
+    // Re-run on the popup right after updating its text
+    lowerPunctuation(popup);
+
+    popup.classList.add("open");
 }
 
 document.addEventListener("DOMContentLoaded", () => lowerPunctuation());
